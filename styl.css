@@ -1,22 +1,89 @@
-:root { --page: #fff; --text: #101417; --note: #4a555d; --line: #d3d8db; --link: #1746c7; }
+/* Кольори, шрифт і знаки ті самі, що в додатку. */
+@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url("assets/onest.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --blue: #1746C7; --blue-raised: #2A58D8; --blue-deep: #0E2E8A;
+  --page: #FFFFFF; --soft: #EDF0F1; --card: #EDF0F1; --text: #101417; --note: #4A555D; --line: #D3D8DB; --link: #1746C7;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
 @media (prefers-color-scheme: dark) {
-  :root { --page: #101417; --text: #fff; --note: #aebbc2; --line: #39434a; --link: #9db8ff; }
+  :root { --page: #0C1113; --soft: #1B2428; --card: #1B2428; --text: #FFFFFF; --note: #AEBBC2; --line: #39434A; --link: #9DB8FF; }
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--page); color: var(--text);
-  font: 500 1.25rem/1.5 system-ui, -apple-system, Roboto, sans-serif;
-  -webkit-text-size-adjust: 100%; overflow-wrap: break-word;
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--text); font: 500 1.125rem/1.55 "Onest", system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); text-align: center; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+img { display: block; }
+a { color: var(--link); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 80rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Верх усіх сторінок */
+.hero, .top { background: var(--blue); color: #FFFFFF; }
+.hero :focus-visible, .top :focus-visible { outline-color: #FFFFFF; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; max-width: 80rem; margin-inline: auto; padding: .75rem var(--gutter); }
+.bar a { display: inline-flex; align-items: center; min-height: 3rem; color: #FFFFFF; font-size: 1rem; }
+.bar .logo { gap: .625rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.bar .logo img { border-radius: 10px; box-shadow: 0 0 0 2px rgb(255 255 255 / .35); }
+
+/* Головна */
+.hero { padding-bottom: 3.5rem; text-align: center; }
+.hero h1 { max-width: 17em; margin: 2rem auto 0; font-size: clamp(2.25rem, 7vw, 4.5rem); line-height: 1.08; }
+.lead { max-width: 34rem; margin: 1.25rem auto 0; font-size: 1.25rem; text-wrap: balance; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; margin-top: 1.75rem; }
+.pills li { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem .5rem .75rem; border-radius: 999px; background: var(--blue-deep); font-size: 1.0625rem; }
+.pills svg { flex: none; width: 1.125rem; height: 1.125rem; stroke: #FAD936; }
+.play { margin: 1.75rem 0 0; font-size: 1.25rem; font-weight: 800; }
+.button { display: inline-flex; align-items: center; min-height: 56px; padding: .5rem 1.5rem; border-radius: 14px; background: #FFFFFF; color: #101417; text-decoration: none; }
+.phones { display: flex; justify-content: center; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); margin-top: 3rem; }
+.phone { width: min(100%, 320px); padding: 9px; border-radius: 28px; background: #101417; }
+.phone.side { display: none; }
+.phone img { width: 100%; height: auto; border-radius: 19px; }
+
+.section { padding-block: 4rem; }
+.section + .section:not(.soft) { padding-top: 0; }
+.soft { background: var(--soft); }
+
+.answers { display: grid; gap: .75rem; margin-top: 2rem; }
+.answers li { display: flex; gap: 1rem; padding: 1.25rem; border-radius: 18px; background: var(--card); }
+.answers img { flex: none; }
+.answers h3 { font-size: 1.25rem; }
+.answers p { margin-top: .375rem; color: var(--note); font-size: 1.0625rem; line-height: 1.45; }
+
+.features { display: grid; gap: 0 2.5rem; margin-top: 1.5rem; }
+.features li { position: relative; padding: 1.25rem 0 1.25rem 2.25rem; border-top: 1px solid var(--line); }
+.features svg { position: absolute; left: 0; top: 1.5rem; width: 1.25rem; height: 1.25rem; stroke: var(--link); }
+.features strong { font-weight: 800; }
+
+.text { margin-top: 1.5rem; }
+
+.footer { padding-block: 3rem 4rem; text-align: center; }
+.footer p { margin: 0; }
+.footer a { display: inline-flex; align-items: center; min-height: 3rem; }
+
+@media (min-width: 40em) { .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+@media (min-width: 50em) {
+  .hero { padding-bottom: 5rem; }
+  .section { padding-block: 5.5rem; }
+  .phone.side { display: block; width: min(26%, 270px); }
+  .features { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 2.5rem; }
+  .features li { grid-column: span 2; padding-block: 1.75rem; }
+  .features li:nth-child(n + 4) { grid-column: span 3; }
+  .features svg { top: 2rem; }
+  .text { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
+  .text p { margin: 0; }
 }
-main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
-h1 { font-size: 2.1rem; line-height: 1.15; font-weight: 800; margin: 1.2rem 0; }
-h2 { font-size: 1.45rem; line-height: 1.25; font-weight: 800; margin: 2.2rem 0 .5rem; }
-p, ul { margin: .8rem 0; }
-ul { padding-left: 1.3rem; }
-li { margin: .4rem 0; }
-a { color: var(--link); text-underline-offset: .15em; }
-a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-.brand { margin: 0; font-weight: 800; }
-.brand a { display: inline-flex; align-items: center; gap: .75rem; min-height: 3rem; color: inherit; text-decoration: none; }
-.brand img { display: block; }
-.note { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2.4rem; color: var(--note); }
+@media (min-width: 64em) { .answers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Політика приватності */
+.prose { max-width: 46rem; margin-inline: auto; padding: 2.5rem 1.25rem 5rem; }
+.prose h1 { font-size: clamp(2rem, 6vw, 2.5rem); margin-bottom: 1.25rem; }
+.prose h2 { margin: 2.25rem 0 .5rem; font-size: 1.4rem; text-align: left; }
+.note { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 2.5rem; color: var(--note); }

@@ -4,26 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1746C7">
 <title>Закид: карта й правила лову</title>
-<meta name="description" content="Чи діє тут заборона на ловлю сьогодні. Уся Україна, без інтернету.">
+<meta name="description" content="Чи діє тут заборона на ловлю сьогодні. Уся Україна, працює без інтернету.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styl.css">
 </head>
 <body>
+
+<header class="hero">
+  <div class="bar">
+    <a class="logo" href="./" aria-current="page"><img src="logo.svg" alt="" width="40" height="40">Закид</a>
+    <a href="privacy-policy/">Політика приватності</a>
+  </div>
+  <div class="wrap">
+    <h1>Чи діє тут заборона на&nbsp;ловлю сьогодні?</h1>
+    <p class="lead">«Закид: карта й правила лову» відповідає біля води. Уся Україна.</p>
+    <ul class="pills">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Без реклами</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Без реєстрації</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Працює без інтернету</li>
+    </ul>
+    <!-- Після випуску замінити наступний рядок на:
+    <p class="play"><a class="button" href="https://play.google.com/store/apps/details?id=ua.zakyd.app">Завантажити з Google Play</a></p>
+    -->
+    <p class="play">Скоро в Google Play</p>
+    <div class="phones">
+      <div class="phone side"><img src="assets/zaborona.webp" width="720" height="1558" alt=""></div>
+      <div class="phone"><img src="assets/karta.webp" width="720" height="1558" alt="Карта в додатку: червоні зони заборон на Дніпрі біля Вишгорода й кнопка «Перевірити це місце»"></div>
+      <div class="phone side"><img src="assets/pravyla.webp" width="720" height="1558" alt=""></div>
+    </div>
+  </div>
+</header>
+
 <main>
-<p class="brand"><img src="logo.svg" alt="" width="88" height="88"></p>
-<h1>Закид: карта й правила лову</h1>
-<p>Додаток для Android, який біля води відповідає на одне питання: чи діє тут заборона на ловлю сьогодні.</p>
-<ul>
-<li>Зимувальні ями, нерестовища й цілорічні заборони на карті всієї України.</li>
-<li>Перевірка місця за GPS або точкою на карті, без інтернету.</li>
-<li>Накази областей, розміри й норми риби, снасті, штрафи.</li>
-</ul>
-<p>Безкоштовно, без реклами й реєстрації.</p>
-<p class="note">Додаток не є офіційним сервісом Держрибагентства. Дані можуть бути неповними. Перед риболовлею звір місце з наказом області. Обмеження воєнного стану додаток не враховує.</p>
-<p>Дані: <a href="https://estavok.efish.gov.ua/map">реєстр «еСтавок»</a>, <a href="https://darg.gov.ua/">накази Держрибагентства</a>, <a href="https://zakon.rada.gov.ua/go/z1412-22">Правила любительського рибальства</a>, карта © <a href="https://www.openstreetmap.org/copyright">учасники OpenStreetMap</a>. Автор не представляє державний орган.</p>
-<p><a href="privacy-policy/">Політика приватності</a></p>
-<p>Написати нам: <a href="mailto:app.zakyd@gmail.com">app.zakyd@gmail.com</a></p>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Шість відповідей про місце</h2>
+    <ul class="answers">
+      <li><img src="assets/forbidden.svg" width="56" height="56" alt=""><div><h3>Ловити заборонено</h3><p>Місце в зоні, де заборона діє сьогодні.</p></div></li>
+      <li><img src="assets/forbidden_except.svg" width="56" height="56" alt=""><div><h3>Заборонено, є винятки</h3><p>Заборона діє, а винятки з неї в описі.</p></div></li>
+      <li><img src="assets/near.svg" width="56" height="56" alt=""><div><h3>Зона поруч</h3><p>До забороненої ділянки недалеко, тож перевір межу.</p></div></li>
+      <li><img src="assets/check_text.svg" width="56" height="56" alt=""><div><h3>Перевір опис</h3><p>Точної межі в даних немає, є лише опис словами.</p></div></li>
+      <li><img src="assets/restricted.svg" width="56" height="56" alt=""><div><h3>Обмежена ловля</h3><p>Ловля тут з обмеженнями, вони в описі.</p></div></li>
+      <li><img src="assets/not_found.svg" width="56" height="56" alt=""><div><h3>Зон не знайдено</h3><p>Це ще не дозвіл. Карта може бути неповною, звір із наказом області.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Що є в додатку</h2>
+    <ul class="features">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><strong>Карта заборон.</strong> Понад 5 700 зон: зимувальні ями, нерестовища й цілорічні заборони. На карті лише ті, що діють зараз.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><strong>Перевірка місця.</strong> За GPS або точкою на карті. Відповідь на весь екран.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><strong>Без інтернету.</strong> Карта країни, усі зони й правила вже в додатку. Докладну карту області можна завантажити заздалегідь.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><strong>Області.</strong> Накази, строки нересту й перелік місць. За бажанням додаток нагадає про початок заборони.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><strong>Правила.</strong> Найменші розміри риби, добова норма, снасті, Червона книга, штрафи.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <h2>Важливо</h2>
+    <div class="text">
+      <p>Додаток не є офіційним сервісом Держрибагентства. Дані можуть бути неповними. Перед риболовлею звір місце з наказом області. Обмеження воєнного стану додаток не враховує.</p>
+      <p>Додаток незалежний: автор не представляє державний орган. Для Луганської області й Криму наказів немає.</p>
+      <p>Дані: <a href="https://estavok.efish.gov.ua/map">реєстр «еСтавок»</a>, <a href="https://darg.gov.ua/">накази Держрибагентства</a>, <a href="https://zakon.rada.gov.ua/go/z1412-22">Правила любительського рибальства</a>. Карта: © <a href="https://www.openstreetmap.org/copyright">учасники OpenStreetMap</a>.</p>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Vladyslav Sakun, незалежний розробник</p>
+    <p><a href="mailto:app.zakyd@gmail.com">app.zakyd@gmail.com</a></p>
+    <p><a href="privacy-policy/">Політика приватності</a></p>
+  </div>
+</footer>
+
 </body>
 </html>
